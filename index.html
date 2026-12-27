@@ -37,7 +37,7 @@
       --tab-height: 64px;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
     }
@@ -56,7 +56,7 @@
 
     button, select, input {
       font-family: inherit;
-      font-size: 16px; /* Prevents iOS Safari auto-zoom on focus */
+      font-size: 16px;
       color: var(--text);
     }
 
@@ -178,7 +178,6 @@
       flex: 1;
     }
 
-    /* Rest Timer Pill */
     .timer-pill {
       height: 44px;
       padding: 0 12px;
@@ -241,21 +240,6 @@
     /* =========================================================================
        EXERCISE CARDS
        ========================================================================= */
-    .section-heading {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin: 14px 2px 8px;
-    }
-
-    .section-heading h2 {
-      margin: 0;
-      font-size: 14px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
-    }
-
     .exercise-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -333,7 +317,6 @@
       margin-bottom: 8px;
     }
 
-    /* Expandable Info Box */
     .info-drawer {
       display: none;
       background: var(--surface-2);
@@ -385,7 +368,6 @@
       font-size: 13px;
     }
 
-    /* Sub-bar: Target, Last, Status Pill */
     .sub-bar {
       display: flex;
       flex-wrap: wrap;
@@ -460,11 +442,10 @@
       display: none;
     }
 
-    /* Set Table */
     .set-header, .set-row {
       display: grid;
-      grid-template-columns: 30px 1fr 1fr 64px 44px;
-      gap: 6px;
+      grid-template-columns: 32px 1fr 1fr 44px;
+      gap: 8px;
       align-items: center;
     }
 
@@ -499,7 +480,7 @@
       font-size: 16px;
       font-weight: 600;
       color: var(--text);
-      padding: 0 4px;
+      padding: 0 6px;
       min-width: 0;
     }
 
@@ -559,7 +540,6 @@
       background: var(--surface-3);
     }
 
-    /* Collapsible Core Section */
     .collapsible-toggle {
       width: 100%;
       height: 48px;
@@ -583,7 +563,6 @@
       display: block;
     }
 
-    /* Primary Action Button */
     .btn-primary {
       width: 100%;
       height: 52px;
@@ -711,7 +690,6 @@
       margin-top: 2px;
     }
 
-    /* Muscle Coverage Bars */
     .muscle-bar-row {
       display: grid;
       grid-template-columns: 108px 1fr 40px;
@@ -752,7 +730,6 @@
       font-size: 12px;
     }
 
-    /* SVG Chart Box */
     .chart-box {
       background: var(--surface-2);
       border: 1px solid var(--border);
@@ -768,41 +745,6 @@
       padding: 24px 8px;
     }
 
-    /* Body Weight & Waist */
-    .metrics-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr auto;
-      gap: 8px;
-      align-items: end;
-    }
-
-    .field-lbl {
-      display: block;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-      text-transform: uppercase;
-    }
-
-    .metrics-list {
-      margin-top: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .metric-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 8px 10px;
-      background: var(--surface-2);
-      border-radius: var(--radius-sm);
-      font-size: 13px;
-    }
-
-    /* Session History List */
     .history-item {
       display: flex;
       justify-content: space-between;
@@ -904,7 +846,7 @@
     }
 
     /* =========================================================================
-       MODAL & TOAST (Replaces alert / confirm)
+       MODAL & TOAST
        ========================================================================= */
     .modal-backdrop {
       position: fixed;
@@ -974,9 +916,7 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- ===================================================================
-         TAB 1: WORKOUT LOGGER
-         =================================================================== -->
+    <!-- TAB 1: WORKOUT LOGGER -->
     <main id="tab-workout" class="tab-view active">
       <header class="sticky-header">
         <div class="header-row">
@@ -1012,9 +952,7 @@
       </button>
     </main>
 
-    <!-- ===================================================================
-         TAB 2: PROGRESS & ANALYTICS
-         =================================================================== -->
+    <!-- TAB 2: PROGRESS & ANALYTICS -->
     <main id="tab-progress" class="tab-view">
       <div class="page-header">
         <h1>Progress</h1>
@@ -1051,27 +989,9 @@
         <div id="inspectorDetails"></div>
         <div id="inspectorChart" class="chart-box"></div>
       </section>
-
-      <section class="panel">
-        <h2 class="panel-title">Weekly Body Weight &amp; Waist</h2>
-        <div class="metrics-grid">
-          <div>
-            <label class="field-lbl" for="bwInput">Weight (lb)</label>
-            <input id="bwInput" type="text" inputmode="decimal" placeholder="175.0" class="input-pill" style="width:100%" />
-          </div>
-          <div>
-            <label class="field-lbl" for="waistInput">Waist (in)</label>
-            <input id="waistInput" type="text" inputmode="decimal" placeholder="32.5" class="input-pill" style="width:100%" />
-          </div>
-          <button id="saveMetricBtn" class="btn-icon" style="background:var(--accent);border-color:var(--accent);color:#fff;">Save</button>
-        </div>
-        <div id="metricsList" class="metrics-list"></div>
-      </section>
     </main>
 
-    <!-- ===================================================================
-         TAB 3: DATA & HISTORY
-         =================================================================== -->
+    <!-- TAB 3: DATA & HISTORY -->
     <main id="tab-data" class="tab-view">
       <div class="page-header">
         <h1>Data &amp; History</h1>
@@ -1086,7 +1006,6 @@
         <h2 class="panel-title">Backup &amp; Portability</h2>
         <div class="data-actions">
           <button id="exportJsonBtn" class="btn-secondary">Export JSON Backup</button>
-          <button id="exportCsvBtn" class="btn-secondary">Export CSV (Spreadsheet)</button>
           <button id="importJsonBtn" class="btn-secondary">Import JSON Backup</button>
           <input id="importFileInput" type="file" accept=".json,application/json" style="display:none" />
           <button id="clearDataBtn" class="btn-danger">Clear All Data</button>
@@ -1096,9 +1015,7 @@
     </main>
   </div>
 
-  <!-- =====================================================================
-       BOTTOM NAVIGATION
-       ===================================================================== -->
+  <!-- BOTTOM NAVIGATION -->
   <nav class="bottom-nav" aria-label="Main Navigation">
     <div class="bottom-nav-inner">
       <button class="nav-btn active" data-tab="workout">
@@ -1116,7 +1033,7 @@
     </div>
   </nav>
 
-  <!-- Custom Modal (Replaces alert/confirm) -->
+  <!-- Custom Modal -->
   <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-sheet">
       <h3 id="modalTitle" class="modal-title"></h3>
@@ -1141,112 +1058,113 @@
 
     const EXERCISES = {
       // --- DAY 1: CHEST, SHOULDERS & TRICEPS ---
-      'Barbell Bench Press': { primary: 'Chest', secondary: ['Front Delts', 'Triceps'], repMin: 8, repMax: 12, defaultSets: 3, rir: '2–3', cue: 'Retract shoulder blades, touch lower chest, drive feet.' },
-      'Dumbbell Bench Press': { primary: 'Chest', secondary: ['Front Delts', 'Triceps'], repMin: 8, repMax: 12, defaultSets: 3, rir: '2–3', cue: '45° elbow angle, full stretch at bottom, press smoothly.' },
-      'Incline Barbell Bench Press': { primary: 'Chest', secondary: ['Front Delts', 'Triceps'], repMin: 8, repMax: 12, defaultSets: 3, rir: '2–3', cue: '30° bench angle, touch upper chest, keep wrists stacked.' },
-      'Incline Dumbbell Bench Press': { primary: 'Chest', secondary: ['Front Delts', 'Triceps'], repMin: 8, repMax: 12, defaultSets: 3, rir: '2–3', cue: '30° incline, control the eccentric, squeeze upper pecs.' },
+      'Barbell Bench Press': { primary: 'Chest', secondary: ['Front Delts', 'Triceps'], repMin: 8, repMax: 12, defaultSets: 3, cue: 'Retract shoulder blades, touch lower chest, drive feet.' },
+      'Dumbbell Bench Press': { primary: 'Chest', secondary: ['Front Delts', 'Triceps'], repMin: 8, repMax: 12, defaultSets: 3, cue: '45° elbow angle, full stretch at bottom, press smoothly.' },
+      'Incline Barbell Bench Press': { primary: 'Chest', secondary: ['Front Delts', 'Triceps'], repMin: 8, repMax: 12, defaultSets: 3, cue: '30° bench angle, touch upper chest, keep wrists stacked.' },
+      'Incline Dumbbell Bench Press': { primary: 'Chest', secondary: ['Front Delts', 'Triceps'], repMin: 8, repMax: 12, defaultSets: 3, cue: '30° incline, control the eccentric, squeeze upper pecs.' },
+      'Push-Ups': { primary: 'Chest', secondary: ['Front Delts', 'Triceps'], repMin: 8, repMax: 20, defaultSets: 3, cue: 'Straight plank body, elbows tucked ~45°, full chest-to-floor lockout.' },
 
-      'Pec Deck (Machine Chest Fly)': { primary: 'Chest', secondary: ['Front Delts'], repMin: 8, repMax: 12, defaultSets: 3, rir: '2–3', cue: 'Soft elbows, sweep arms together in a wide hug arc.' },
-      'Cable Chest Fly': { primary: 'Chest', secondary: ['Front Delts'], repMin: 8, repMax: 12, defaultSets: 3, rir: '2–3', cue: 'Step forward, keep chest tall, pause 1s at peak squeeze.' },
-      'Dumbbell Chest Fly': { primary: 'Chest', secondary: ['Front Delts'], repMin: 8, repMax: 12, defaultSets: 3, rir: '2–3', cue: 'Slight bend in elbows, lower to gentle pec stretch.' },
+      'Pec Deck (Machine Chest Fly)': { primary: 'Chest', secondary: ['Front Delts'], repMin: 8, repMax: 12, defaultSets: 3, cue: 'Soft elbows, sweep arms together in a wide hug arc.' },
+      'Cable Chest Fly': { primary: 'Chest', secondary: ['Front Delts'], repMin: 8, repMax: 12, defaultSets: 3, cue: 'Step forward, keep chest tall, pause 1s at peak squeeze.' },
+      'Dumbbell Chest Fly': { primary: 'Chest', secondary: ['Front Delts'], repMin: 8, repMax: 12, defaultSets: 3, cue: 'Slight bend in elbows, lower to gentle pec stretch.' },
 
-      'Dumbbell Overhead Press': { primary: 'Front Delts', secondary: ['Triceps', 'Side Delts'], repMin: 8, repMax: 12, defaultSets: 3, rir: '2–3', cue: 'Brace core, elbows slightly forward, press straight up.' },
-      'Barbell Overhead Press': { primary: 'Front Delts', secondary: ['Triceps', 'Core'], repMin: 8, repMax: 12, defaultSets: 3, rir: '2–3', cue: 'Squeeze glutes, clear chin, lock out stacked over shoulders.' },
-      'Arnold Dumbbell Press': { primary: 'Front Delts', secondary: ['Side Delts', 'Triceps'], repMin: 8, repMax: 12, defaultSets: 3, rir: '2–3', cue: 'Rotate smoothly from palms-in to palms-out as you press.' },
-      'Dumbbell Front Raise': { primary: 'Front Delts', secondary: ['Side Delts'], repMin: 12, repMax: 15, defaultSets: 3, rir: '2–3', cue: 'Lift to eye level with soft elbows; avoid swinging torso.' },
+      'Dumbbell Overhead Press': { primary: 'Front Delts', secondary: ['Triceps', 'Side Delts'], repMin: 8, repMax: 12, defaultSets: 3, cue: 'Brace core, elbows slightly forward, press straight up.' },
+      'Barbell Overhead Press': { primary: 'Front Delts', secondary: ['Triceps', 'Core'], repMin: 8, repMax: 12, defaultSets: 3, cue: 'Squeeze glutes, clear chin, lock out stacked over shoulders.' },
+      'Arnold Dumbbell Press': { primary: 'Front Delts', secondary: ['Side Delts', 'Triceps'], repMin: 8, repMax: 12, defaultSets: 3, cue: 'Rotate smoothly from palms-in to palms-out as you press.' },
+      'Dumbbell Front Raise': { primary: 'Front Delts', secondary: ['Side Delts'], repMin: 12, repMax: 15, defaultSets: 3, cue: 'Lift to eye level with soft elbows; avoid swinging torso.' },
 
-      'Dumbbell Lateral Raise': { primary: 'Side Delts', secondary: ['Upper Traps'], repMin: 12, repMax: 15, defaultSets: 3, rir: '2–3', cue: 'Raise slightly forward in scapular plane; lead with elbows.' },
-      'Cable Lateral Raise': { primary: 'Side Delts', secondary: ['Upper Traps'], repMin: 12, repMax: 15, defaultSets: 3, rir: '2–3', cue: 'Set pulley at wrist height for constant bottom tension.' },
+      'Dumbbell Lateral Raise': { primary: 'Side Delts', secondary: ['Upper Traps'], repMin: 12, repMax: 15, defaultSets: 3, cue: 'Raise slightly forward in scapular plane; lead with elbows.' },
+      'Cable Lateral Raise': { primary: 'Side Delts', secondary: ['Upper Traps'], repMin: 12, repMax: 15, defaultSets: 3, cue: 'Set pulley at wrist height for constant bottom tension.' },
 
-      'Parallel Bar Dips': { primary: 'Triceps', secondary: ['Chest', 'Front Delts'], repMin: 8, repMax: 12, defaultSets: 3, rir: '2–3', cue: 'Upright torso, elbows tucked back to emphasize triceps.' },
-      'Assisted Dip Machine': { primary: 'Triceps', secondary: ['Chest', 'Front Delts'], repMin: 8, repMax: 12, defaultSets: 3, rir: '2–3', cue: 'Stay upright, lower to 90° elbows, press smoothly.' },
-      'Bench Dips': { primary: 'Triceps', secondary: ['Front Delts'], repMin: 8, repMax: 12, defaultSets: 3, rir: '2–3', cue: 'Keep back close to bench; stop before shoulders roll forward.' },
-      'Close-Grip Bench Press': { primary: 'Triceps', secondary: ['Chest', 'Front Delts'], repMin: 8, repMax: 12, defaultSets: 3, rir: '2–3', cue: 'Hands shoulder-width, tuck elbows close to ribs.' },
+      'Parallel Bar Dips': { primary: 'Triceps', secondary: ['Chest', 'Front Delts'], repMin: 8, repMax: 12, defaultSets: 3, cue: 'Upright torso, elbows tucked back to emphasize triceps.' },
+      'Assisted Dip Machine': { primary: 'Triceps', secondary: ['Chest', 'Front Delts'], repMin: 8, repMax: 12, defaultSets: 3, cue: 'Stay upright, lower to 90° elbows, press smoothly.' },
+      'Bench Dips': { primary: 'Triceps', secondary: ['Front Delts'], repMin: 8, repMax: 12, defaultSets: 3, cue: 'Keep back close to bench; stop before shoulders roll forward.' },
+      'Close-Grip Bench Press': { primary: 'Triceps', secondary: ['Chest', 'Front Delts'], repMin: 8, repMax: 12, defaultSets: 3, cue: 'Hands shoulder-width, tuck elbows close to ribs.' },
 
-      'Overhead Cable Rope Triceps Extension': { primary: 'Triceps', secondary: [], repMin: 8, repMax: 12, defaultSets: 3, rir: '2–3', cue: 'Lean slightly forward, full overhead stretch, extend cleanly.' },
-      'Standing Overhead Triceps Extension (DB/EZ/Rope)': { primary: 'Triceps', secondary: [], repMin: 8, repMax: 12, defaultSets: 3, rir: '2–3', cue: 'Keep elbows pointed up and tucked; full stretch behind head.' },
-      'Lying Triceps Extension (Skull Crusher)': { primary: 'Triceps', secondary: [], repMin: 8, repMax: 12, defaultSets: 3, rir: '2–3', cue: 'Angle upper arms slightly back behind head for long-head stretch.' },
-      'Cable Rope Triceps Pushdown': { primary: 'Triceps', secondary: [], repMin: 8, repMax: 12, defaultSets: 3, rir: '2–3', cue: 'Pin elbows to sides, spread rope at bottom, control return.' },
-      'Single-Arm Cable Triceps Pushdown': { primary: 'Triceps', secondary: [], repMin: 8, repMax: 12, defaultSets: 3, rir: '2–3', cue: 'Keep upper arm locked to ribs; full lockout each rep.' },
-      'Cable or Dumbbell Kickback': { primary: 'Triceps', secondary: [], repMin: 8, repMax: 12, defaultSets: 3, rir: '2–3', cue: 'Upper arm parallel to floor; squeeze hard at full extension.' },
+      'Overhead Cable Rope Triceps Extension': { primary: 'Triceps', secondary: [], repMin: 8, repMax: 12, defaultSets: 3, cue: 'Lean slightly forward, full overhead stretch, extend cleanly.' },
+      'Standing Overhead Triceps Extension (DB/EZ/Rope)': { primary: 'Triceps', secondary: [], repMin: 8, repMax: 12, defaultSets: 3, cue: 'Keep elbows pointed up and tucked; full stretch behind head.' },
+      'Lying Triceps Extension (Skull Crusher)': { primary: 'Triceps', secondary: [], repMin: 8, repMax: 12, defaultSets: 3, cue: 'Angle upper arms slightly back behind head for long-head stretch.' },
+      'Cable Rope Triceps Pushdown': { primary: 'Triceps', secondary: [], repMin: 8, repMax: 12, defaultSets: 3, cue: 'Pin elbows to sides, spread rope at bottom, control return.' },
+      'Single-Arm Cable Triceps Pushdown': { primary: 'Triceps', secondary: [], repMin: 8, repMax: 12, defaultSets: 3, cue: 'Keep upper arm locked to ribs; full lockout each rep.' },
+      'Cable or Dumbbell Kickback': { primary: 'Triceps', secondary: [], repMin: 8, repMax: 12, defaultSets: 3, cue: 'Upper arm parallel to floor; squeeze hard at full extension.' },
 
       // --- DAY 2: LOWER A (QUAD / SQUAT) ---
-      'Barbell Back Squat': { primary: 'Quads', secondary: ['Glutes', 'Adductors', 'Lower Back'], repMin: 8, repMax: 12, defaultSets: 3, rir: '2–3', cue: 'Brace core, knees track over toes, hit parallel cleanly.' },
-      'Front Squat': { primary: 'Quads', secondary: ['Glutes', 'Core'], repMin: 8, repMax: 12, defaultSets: 3, rir: '2–3', cue: 'Elbows high, torso upright, descend straight down.' },
-      'Hack Squat': { primary: 'Quads', secondary: ['Glutes'], repMin: 8, repMax: 12, defaultSets: 3, rir: '2–3', cue: 'Keep lower back pinned to pad; control full knee flexion.' },
-      'Leg Press': { primary: 'Quads', secondary: ['Glutes', 'Adductors'], repMin: 8, repMax: 12, defaultSets: 3, rir: '2–3', cue: 'Feet mid-low on sled; keep hips glued to seat at bottom.' },
+      'Barbell Back Squat': { primary: 'Quads', secondary: ['Glutes', 'Adductors', 'Lower Back'], repMin: 8, repMax: 12, defaultSets: 3, cue: 'Brace core, knees track over toes, hit parallel cleanly.' },
+      'Front Squat': { primary: 'Quads', secondary: ['Glutes', 'Core'], repMin: 8, repMax: 12, defaultSets: 3, cue: 'Elbows high, torso upright, descend straight down.' },
+      'Hack Squat': { primary: 'Quads', secondary: ['Glutes'], repMin: 8, repMax: 12, defaultSets: 3, cue: 'Keep lower back pinned to pad; control full knee flexion.' },
+      'Leg Press': { primary: 'Quads', secondary: ['Glutes', 'Adductors'], repMin: 8, repMax: 12, defaultSets: 3, cue: 'Feet mid-low on sled; keep hips glued to seat at bottom.' },
 
-      'Romanian Deadlift (RDL)': { primary: 'Hamstrings', secondary: ['Glutes', 'Lower Back'], repMin: 8, repMax: 12, defaultSets: 3, rir: '2–3', cue: 'Soft knees, push hips straight back, keep bar close to legs.' },
-      'Back Extensions (Hyperextensions)': { primary: 'Lower Back', secondary: ['Glutes', 'Hamstrings'], repMin: 8, repMax: 12, defaultSets: 3, rir: '2–3', cue: 'Hinge at hips, rise to neutral spine without over-arching.' },
+      'Romanian Deadlift (RDL)': { primary: 'Hamstrings', secondary: ['Glutes', 'Lower Back'], repMin: 8, repMax: 12, defaultSets: 3, cue: 'Soft knees, push hips straight back, keep bar close to legs.' },
+      'Back Extensions (Hyperextensions)': { primary: 'Lower Back', secondary: ['Glutes', 'Hamstrings'], repMin: 8, repMax: 12, defaultSets: 3, cue: 'Hinge at hips, rise to neutral spine without over-arching.' },
 
-      'Bulgarian Split Squat': { primary: 'Quads', secondary: ['Glutes', 'Adductors'], repMin: 8, repMax: 12, defaultSets: 3, rir: '2–3', cue: 'Drop back knee straight down; drive through front mid-foot.' },
-      'Walking Lunges': { primary: 'Quads', secondary: ['Glutes', 'Adductors'], repMin: 8, repMax: 12, defaultSets: 3, rir: '2–3', cue: 'Controlled stride, torso tall, kiss back knee gently.' },
-      'Reverse Lunges': { primary: 'Quads', secondary: ['Glutes'], repMin: 8, repMax: 12, defaultSets: 3, rir: '2–3', cue: 'Step back smoothly, keep front shin relatively vertical.' },
+      'Bulgarian Split Squat': { primary: 'Quads', secondary: ['Glutes', 'Adductors'], repMin: 8, repMax: 12, defaultSets: 3, cue: 'Drop back knee straight down; drive through front mid-foot.' },
+      'Walking Lunges': { primary: 'Quads', secondary: ['Glutes', 'Adductors'], repMin: 8, repMax: 12, defaultSets: 3, cue: 'Controlled stride, torso tall, kiss back knee gently.' },
+      'Reverse Lunges': { primary: 'Quads', secondary: ['Glutes'], repMin: 8, repMax: 12, defaultSets: 3, cue: 'Step back smoothly, keep front shin relatively vertical.' },
 
-      'Leg Extension Machine': { primary: 'Quads', secondary: [], repMin: 8, repMax: 12, defaultSets: 3, rir: '2–3', cue: 'Align knee with pivot, pause 1s at top, slow 2s lowering.' },
+      'Leg Extension Machine': { primary: 'Quads', secondary: [], repMin: 8, repMax: 12, defaultSets: 3, cue: 'Align knee with pivot, pause 1s at top, slow 2s lowering.' },
 
-      'Hip Adduction Machine': { primary: 'Adductors', secondary: [], repMin: 12, repMax: 15, defaultSets: 3, rir: '2–3', cue: 'Controlled squeeze inward; pause briefly at full stretch.' },
-      'Hip Abduction Machine': { primary: 'Abductors', secondary: ['Glutes'], repMin: 12, repMax: 15, defaultSets: 3, rir: '2–3', cue: 'Drive knees outward smoothly; avoid jerking with momentum.' },
+      'Hip Adduction Machine': { primary: 'Adductors', secondary: [], repMin: 12, repMax: 15, defaultSets: 3, cue: 'Controlled squeeze inward; pause briefly at full stretch.' },
+      'Hip Abduction Machine': { primary: 'Abductors', secondary: ['Glutes'], repMin: 12, repMax: 15, defaultSets: 3, cue: 'Drive knees outward smoothly; avoid jerking with momentum.' },
 
-      'Standing Calf Raise (Machine or Barbell)': { primary: 'Calves', secondary: [], repMin: 8, repMax: 12, defaultSets: 3, rir: '2–3', cue: 'Straight knee hits gastrocnemius best; pause 1s at bottom stretch.' },
-      'Seated Calf Raise Machine': { primary: 'Calves', secondary: [], repMin: 8, repMax: 12, defaultSets: 3, rir: '2–3', cue: 'Full bottom stretch, controlled top squeeze, no bouncing.' },
+      'Standing Calf Raise (Machine or Barbell)': { primary: 'Calves', secondary: [], repMin: 8, repMax: 12, defaultSets: 3, cue: 'Straight knee hits gastrocnemius best; pause 1s at bottom stretch.' },
+      'Seated Calf Raise Machine': { primary: 'Calves', secondary: [], repMin: 8, repMax: 12, defaultSets: 3, cue: 'Full bottom stretch, controlled top squeeze, no bouncing.' },
 
       // --- DAY 3: BACK, TRAPS & ARMS ---
-      'Pull-Ups': { primary: 'Lats/Mid-Back', secondary: ['Biceps', 'Rear Delts'], repMin: 8, repMax: 12, defaultSets: 3, rir: '2–3', cue: 'Overhand grip, drive elbows down to ribs, full hang at bottom.' },
-      'Chin-Ups': { primary: 'Lats/Mid-Back', secondary: ['Biceps'], repMin: 8, repMax: 12, defaultSets: 3, rir: '2–3', cue: 'Underhand shoulder-width grip, chest to bar, slow lower.' },
-      'Lat Pulldown': { primary: 'Lats/Mid-Back', secondary: ['Biceps', 'Rear Delts'], repMin: 8, repMax: 12, defaultSets: 3, rir: '2–3', cue: 'Slight lean back, pull bar to upper chest, control stretch.' },
+      'Pull-Ups': { primary: 'Lats/Mid-Back', secondary: ['Biceps', 'Rear Delts'], repMin: 8, repMax: 12, defaultSets: 3, cue: 'Overhand grip, drive elbows down to ribs, full hang at bottom.' },
+      'Chin-Ups': { primary: 'Lats/Mid-Back', secondary: ['Biceps'], repMin: 8, repMax: 12, defaultSets: 3, cue: 'Underhand shoulder-width grip, chest to bar, slow lower.' },
+      'Lat Pulldown': { primary: 'Lats/Mid-Back', secondary: ['Biceps', 'Rear Delts'], repMin: 8, repMax: 12, defaultSets: 3, cue: 'Slight lean back, pull bar to upper chest, control stretch.' },
 
-      'Seated Cable Row': { primary: 'Lats/Mid-Back', secondary: ['Rear Delts', 'Biceps'], repMin: 8, repMax: 12, defaultSets: 3, rir: '2–3', cue: 'Keep chest tall, pull elbows past torso, squeeze shoulder blades.' },
-      'Bent-Over Barbell Row': { primary: 'Lats/Mid-Back', secondary: ['Lower Back', 'Rear Delts', 'Biceps'], repMin: 8, repMax: 12, defaultSets: 3, rir: '2–3', cue: 'Hinge to ~45°, brace core, row bar toward lower ribs.' },
-      'Single-Arm Dumbbell Row': { primary: 'Lats/Mid-Back', secondary: ['Rear Delts', 'Biceps'], repMin: 8, repMax: 12, defaultSets: 3, rir: '2–3', cue: 'Brace hand on bench, pull dumbbell toward hip pocket.' },
-      'Chest-Supported Machine Row': { primary: 'Lats/Mid-Back', secondary: ['Rear Delts', 'Biceps'], repMin: 8, repMax: 12, defaultSets: 3, rir: '2–3', cue: 'Keep chest pinned to pad; pull elbows back and pause.' },
+      'Seated Cable Row': { primary: 'Lats/Mid-Back', secondary: ['Rear Delts', 'Biceps'], repMin: 8, repMax: 12, defaultSets: 3, cue: 'Keep chest tall, pull elbows past torso, squeeze shoulder blades.' },
+      'Bent-Over Barbell Row': { primary: 'Lats/Mid-Back', secondary: ['Lower Back', 'Rear Delts', 'Biceps'], repMin: 8, repMax: 12, defaultSets: 3, cue: 'Hinge to ~45°, brace core, row bar toward lower ribs.' },
+      'Single-Arm Dumbbell Row': { primary: 'Lats/Mid-Back', secondary: ['Rear Delts', 'Biceps'], repMin: 8, repMax: 12, defaultSets: 3, cue: 'Brace hand on bench, pull dumbbell toward hip pocket.' },
+      'Chest-Supported Machine Row': { primary: 'Lats/Mid-Back', secondary: ['Rear Delts', 'Biceps'], repMin: 8, repMax: 12, defaultSets: 3, cue: 'Keep chest pinned to pad; pull elbows back and pause.' },
 
-      'Reverse Pec Deck Fly': { primary: 'Rear Delts', secondary: ['Lats/Mid-Back', 'Upper Traps'], repMin: 12, repMax: 15, defaultSets: 3, rir: '2–3', cue: 'Sweep handles out wide with soft elbows; avoid shrugging.' },
-      'Rear Delt Dumbbell Fly': { primary: 'Rear Delts', secondary: ['Lats/Mid-Back'], repMin: 12, repMax: 15, defaultSets: 3, rir: '2–3', cue: 'Hinge flat, sweep dumbbells out to sides with light control.' },
+      'Reverse Pec Deck Fly': { primary: 'Rear Delts', secondary: ['Lats/Mid-Back', 'Upper Traps'], repMin: 12, repMax: 15, defaultSets: 3, cue: 'Sweep handles out wide with soft elbows; avoid shrugging.' },
+      'Rear Delt Dumbbell Fly': { primary: 'Rear Delts', secondary: ['Lats/Mid-Back'], repMin: 12, repMax: 15, defaultSets: 3, cue: 'Hinge flat, sweep dumbbells out to sides with light control.' },
 
-      'Dumbbell Shrugs': { primary: 'Upper Traps', secondary: [], repMin: 12, repMax: 15, defaultSets: 3, rir: '2–3', cue: 'Straight up & down, pause 1s at top; do not roll shoulders.' },
-      'Barbell Shrugs': { primary: 'Upper Traps', secondary: [], repMin: 12, repMax: 15, defaultSets: 3, rir: '2–3', cue: 'Straight up & down, pause 1s at top; keep arms straight.' },
+      'Dumbbell Shrugs': { primary: 'Upper Traps', secondary: [], repMin: 12, repMax: 15, defaultSets: 3, cue: 'Straight up & down, pause 1s at top; do not roll shoulders.' },
+      'Barbell Shrugs': { primary: 'Upper Traps', secondary: [], repMin: 12, repMax: 15, defaultSets: 3, cue: 'Straight up & down, pause 1s at top; keep arms straight.' },
 
-      'EZ-Bar Curl': { primary: 'Biceps', secondary: [], repMin: 8, repMax: 12, defaultSets: 3, rir: '2–3', cue: 'Elbows pinned at sides, curl smoothly, slow 2s eccentric.' },
-      'Barbell Curl': { primary: 'Biceps', secondary: [], repMin: 8, repMax: 12, defaultSets: 3, rir: '2–3', cue: 'Supinated grip, avoid leaning back, full extension at bottom.' },
-      'Single-Arm (Alternating) Dumbbell Curl': { primary: 'Biceps', secondary: [], repMin: 8, repMax: 12, defaultSets: 3, rir: '2–3', cue: 'Supinate pinky up as you curl; keep upper arm still.' },
+      'EZ-Bar Curl': { primary: 'Biceps', secondary: [], repMin: 8, repMax: 12, defaultSets: 3, cue: 'Elbows pinned at sides, curl smoothly, slow 2s eccentric.' },
+      'Barbell Curl': { primary: 'Biceps', secondary: [], repMin: 8, repMax: 12, defaultSets: 3, cue: 'Supinated grip, avoid leaning back, full extension at bottom.' },
+      'Single-Arm (Alternating) Dumbbell Curl': { primary: 'Biceps', secondary: [], repMin: 8, repMax: 12, defaultSets: 3, cue: 'Supinate pinky up as you curl; keep upper arm still.' },
 
-      'Dumbbell Hammer Curl': { primary: 'Biceps', secondary: [], repMin: 8, repMax: 12, defaultSets: 3, rir: '2–3', cue: 'Neutral thumbs-up grip; targets brachialis & forearms.' },
-      'Reverse EZ-Bar Curl': { primary: 'Biceps', secondary: [], repMin: 8, repMax: 12, defaultSets: 3, rir: '2–3', cue: 'Overhand grip, keep wrists neutral, control the lowering.' },
-      'Reverse-Grip Barbell Curl': { primary: 'Biceps', secondary: [], repMin: 8, repMax: 12, defaultSets: 3, rir: '2–3', cue: 'Overhand grip; hits brachioradialis and forearm extensors.' },
+      'Dumbbell Hammer Curl': { primary: 'Biceps', secondary: [], repMin: 8, repMax: 12, defaultSets: 3, cue: 'Neutral thumbs-up grip; targets brachialis & forearms.' },
+      'Reverse EZ-Bar Curl': { primary: 'Biceps', secondary: [], repMin: 8, repMax: 12, defaultSets: 3, cue: 'Overhand grip, keep wrists neutral, control the lowering.' },
+      'Reverse-Grip Barbell Curl': { primary: 'Biceps', secondary: [], repMin: 8, repMax: 12, defaultSets: 3, cue: 'Overhand grip; hits brachioradialis and forearm extensors.' },
 
       // --- DAY 4: LOWER B (HINGE / POSTERIOR) ---
-      'Conventional Deadlift': { primary: 'Hamstrings', secondary: ['Glutes', 'Lower Back', 'Upper Traps'], repMin: 8, repMax: 12, defaultSets: 3, rir: '2–3', cue: 'Pull slack out of bar, brace hard, push floor away.' },
-      'Sumo Deadlift': { primary: 'Glutes', secondary: ['Quads', 'Adductors', 'Hamstrings', 'Lower Back'], repMin: 8, repMax: 12, defaultSets: 3, rir: '2–3', cue: 'Wide stance, knees out over toes, torso upright off floor.' },
+      'Conventional Deadlift': { primary: 'Hamstrings', secondary: ['Glutes', 'Lower Back', 'Upper Traps'], repMin: 8, repMax: 12, defaultSets: 3, cue: 'Pull slack out of bar, brace hard, push floor away.' },
+      'Sumo Deadlift': { primary: 'Glutes', secondary: ['Quads', 'Adductors', 'Hamstrings', 'Lower Back'], repMin: 8, repMax: 12, defaultSets: 3, cue: 'Wide stance, knees out over toes, torso upright off floor.' },
 
-      'Glute Kickback Machine': { primary: 'Glutes', secondary: ['Hamstrings'], repMin: 12, repMax: 15, defaultSets: 3, rir: '2–3', cue: 'Drive heel back smoothly; avoid arching lower back.' },
-      'Cable Glute Kickback': { primary: 'Glutes', secondary: ['Hamstrings'], repMin: 12, repMax: 15, defaultSets: 3, rir: '2–3', cue: 'Brace torso on upright, extend hip back and squeeze glute.' },
-      'Hip Thrust': { primary: 'Glutes', secondary: ['Hamstrings'], repMin: 8, repMax: 12, defaultSets: 3, rir: '2–3', cue: 'Chin tucked, shins vertical at top, full glute lockout.' },
+      'Glute Kickback Machine': { primary: 'Glutes', secondary: ['Hamstrings'], repMin: 12, repMax: 15, defaultSets: 3, cue: 'Drive heel back smoothly; avoid arching lower back.' },
+      'Cable Glute Kickback': { primary: 'Glutes', secondary: ['Hamstrings'], repMin: 12, repMax: 15, defaultSets: 3, cue: 'Brace torso on upright, extend hip back and squeeze glute.' },
+      'Hip Thrust': { primary: 'Glutes', secondary: ['Hamstrings'], repMin: 8, repMax: 12, defaultSets: 3, cue: 'Chin tucked, shins vertical at top, full glute lockout.' },
 
-      'Seated Leg Curl Machine': { primary: 'Hamstrings', secondary: [], repMin: 8, repMax: 12, defaultSets: 3, rir: '2–3', cue: 'Lock thigh pad tight; pull heels all the way under seat.' },
-      'Lying Leg Curl Machine': { primary: 'Hamstrings', secondary: [], repMin: 8, repMax: 12, defaultSets: 3, rir: '2–3', cue: 'Keep hips pressed into bench; avoid lifting pelvis.' },
+      'Seated Leg Curl Machine': { primary: 'Hamstrings', secondary: [], repMin: 8, repMax: 12, defaultSets: 3, cue: 'Lock thigh pad tight; pull heels all the way under seat.' },
+      'Lying Leg Curl Machine': { primary: 'Hamstrings', secondary: [], repMin: 8, repMax: 12, defaultSets: 3, cue: 'Keep hips pressed into bench; avoid lifting pelvis.' },
 
-      'Tibialis Raise (Wall / 1-Leg / Band / Tib Bar)': { primary: 'Tibialis', secondary: [], repMin: 12, repMax: 20, defaultSets: 3, rir: '2–3', cue: 'Pull toes high toward shins; pause 1s at top, slow lower.' },
+      'Tibialis Raise (Wall / 1-Leg / Band / Tib Bar)': { primary: 'Tibialis', secondary: [], repMin: 12, repMax: 20, defaultSets: 3, cue: 'Pull toes high toward shins; pause 1s at top, slow lower.' },
 
       // --- OPTIONAL CORE FINISHER ---
-      'Pallof Press (Cable or Band)': { primary: 'Core', secondary: [], repMin: 8, repMax: 12, defaultSets: 2, rir: '2–3', cue: 'Press straight out and resist sideways pull; hips square.' },
-      'Seated Ab Crunch Machine': { primary: 'Core', secondary: [], repMin: 10, repMax: 15, defaultSets: 2, rir: '2–3', cue: 'Curl ribs toward pelvis; do not pull with legs.' },
-      'Weighted Decline Bench Crunch': { primary: 'Core', secondary: [], repMin: 10, repMax: 15, defaultSets: 2, rir: '2–3', cue: 'Hug plate to chest, curl up segment by segment.' },
-      'Weighted Floor Crunch': { primary: 'Core', secondary: [], repMin: 10, repMax: 15, defaultSets: 2, rir: '2–3', cue: 'Lift shoulder blades off mat while exhaling hard.' },
-      'Stability Ball Crunch': { primary: 'Core', secondary: [], repMin: 10, repMax: 15, defaultSets: 2, rir: '2–3', cue: 'Stretch over ball at bottom, curl ribs to hips.' },
-      'Hanging Leg Raise': { primary: 'Core', secondary: [], repMin: 10, repMax: 15, defaultSets: 2, rir: '2–3', cue: 'Curl pelvis up at top; avoid swinging momentum.' },
-      "Captain's Chair Leg Raise": { primary: 'Core', secondary: [], repMin: 10, repMax: 15, defaultSets: 2, rir: '2–3', cue: 'Press back into pad, curl knees/legs up smoothly.' },
-      'Lying Leg Raise': { primary: 'Core', secondary: [], repMin: 10, repMax: 15, defaultSets: 2, rir: '2–3', cue: 'Keep lower back pressed into floor throughout.' },
-      'Reverse Crunch': { primary: 'Core', secondary: [], repMin: 10, repMax: 15, defaultSets: 2, rir: '2–3', cue: 'Curl hips off mat toward ribs; slow controlled descent.' },
+      'Pallof Press (Cable or Band)': { primary: 'Core', secondary: [], repMin: 8, repMax: 12, defaultSets: 2, cue: 'Press straight out and resist sideways pull; hips square.' },
+      'Seated Ab Crunch Machine': { primary: 'Core', secondary: [], repMin: 10, repMax: 15, defaultSets: 2, cue: 'Curl ribs toward pelvis; do not pull with legs.' },
+      'Weighted Decline Bench Crunch': { primary: 'Core', secondary: [], repMin: 10, repMax: 15, defaultSets: 2, cue: 'Hug plate to chest, curl up segment by segment.' },
+      'Weighted Floor Crunch': { primary: 'Core', secondary: [], repMin: 10, repMax: 15, defaultSets: 2, cue: 'Lift shoulder blades off mat while exhaling hard.' },
+      'Stability Ball Crunch': { primary: 'Core', secondary: [], repMin: 10, repMax: 15, defaultSets: 2, cue: 'Stretch over ball at bottom, curl ribs to hips.' },
+      'Hanging Leg Raise': { primary: 'Core', secondary: [], repMin: 10, repMax: 15, defaultSets: 2, cue: 'Curl pelvis up at top; avoid swinging momentum.' },
+      "Captain's Chair Leg Raise": { primary: 'Core', secondary: [], repMin: 10, repMax: 15, defaultSets: 2, cue: 'Press back into pad, curl knees/legs up smoothly.' },
+      'Lying Leg Raise': { primary: 'Core', secondary: [], repMin: 10, repMax: 15, defaultSets: 2, cue: 'Keep lower back pressed into floor throughout.' },
+      'Reverse Crunch': { primary: 'Core', secondary: [], repMin: 10, repMax: 15, defaultSets: 2, cue: 'Curl hips off mat toward ribs; slow controlled descent.' },
 
-      'Forearm Plank': { primary: 'Core', secondary: [], repMin: 20, repMax: 45, defaultSets: 2, rir: '2', isHold: true, cue: 'Squeeze glutes and brace abs; straight line head to heels.' },
-      'Hollow Body Hold': { primary: 'Core', secondary: [], repMin: 20, repMax: 45, defaultSets: 2, rir: '2', isHold: true, cue: 'Glue lower back to floor; ribs tucked down.' },
-      'Dead Bug Iso Hold': { primary: 'Core', secondary: [], repMin: 20, repMax: 45, defaultSets: 2, rir: '2', isHold: true, cue: 'Press opposite hand into knee while keeping low back flat.' },
-      'L-Sit Hold': { primary: 'Core', secondary: [], repMin: 20, repMax: 45, defaultSets: 2, rir: '2', isHold: true, cue: 'Depress shoulders down, keep legs locked straight.' },
-      'Side Plank': { primary: 'Core', secondary: [], repMin: 20, repMax: 45, defaultSets: 2, rir: '2', isHold: true, cue: 'Stack hips and shoulders; keep body straight (each side).' },
-      'Penguin Crunch (Alternating Heel Touches)': { primary: 'Core', secondary: [], repMin: 15, repMax: 20, defaultSets: 2, rir: '2', cue: 'Hold slight crunch, reach side-to-side to tap heels.' },
-      'Russian Twist': { primary: 'Core', secondary: [], repMin: 15, repMax: 20, defaultSets: 2, rir: '2', cue: 'Rotate ribcage smoothly side to side; keep chest tall.' },
-      'Bicycle Crunch': { primary: 'Core', secondary: [], repMin: 15, repMax: 20, defaultSets: 2, rir: '2', cue: 'Slow controlled rotation; bring shoulder toward opposite knee.' }
+      'Forearm Plank': { primary: 'Core', secondary: [], repMin: 20, repMax: 45, defaultSets: 2, isHold: true, cue: 'Squeeze glutes and brace abs; straight line head to heels.' },
+      'Hollow Body Hold': { primary: 'Core', secondary: [], repMin: 20, repMax: 45, defaultSets: 2, isHold: true, cue: 'Glue lower back to floor; ribs tucked down.' },
+      'Dead Bug Iso Hold': { primary: 'Core', secondary: [], repMin: 20, repMax: 45, defaultSets: 2, isHold: true, cue: 'Press opposite hand into knee while keeping low back flat.' },
+      'L-Sit Hold': { primary: 'Core', secondary: [], repMin: 20, repMax: 45, defaultSets: 2, isHold: true, cue: 'Depress shoulders down, keep legs locked straight.' },
+      'Side Plank': { primary: 'Core', secondary: [], repMin: 20, repMax: 45, defaultSets: 2, isHold: true, cue: 'Stack hips and shoulders; keep body straight (each side).' },
+      'Penguin Crunch (Alternating Heel Touches)': { primary: 'Core', secondary: [], repMin: 15, repMax: 20, defaultSets: 2, cue: 'Hold slight crunch, reach side-to-side to tap heels.' },
+      'Russian Twist': { primary: 'Core', secondary: [], repMin: 15, repMax: 20, defaultSets: 2, cue: 'Rotate ribcage smoothly side to side; keep chest tall.' },
+      'Bicycle Crunch': { primary: 'Core', secondary: [], repMin: 15, repMax: 20, defaultSets: 2, cue: 'Slow controlled rotation; bring shoulder toward opposite knee.' }
     };
 
     const SPLIT_DAYS = {
@@ -1254,11 +1172,11 @@
         short: 'Day 1',
         name: 'Day 1: Chest, Shoulders & Triceps',
         slots: [
-          { id: 'd1_s1', label: '1. Chest Press', w1: 'Barbell Bench Press', w2: 'Incline Dumbbell Bench Press', options: ['Barbell Bench Press', 'Dumbbell Bench Press', 'Incline Barbell Bench Press', 'Incline Dumbbell Bench Press'] },
+          { id: 'd1_s1', label: '1. Chest Press', w1: 'Barbell Bench Press', w2: 'Incline Dumbbell Bench Press', options: ['Barbell Bench Press', 'Dumbbell Bench Press', 'Incline Barbell Bench Press', 'Incline Dumbbell Bench Press', 'Push-Ups'] },
           { id: 'd1_s2', label: '2. Chest Fly', w1: 'Pec Deck (Machine Chest Fly)', w2: 'Cable Chest Fly', options: ['Pec Deck (Machine Chest Fly)', 'Cable Chest Fly', 'Dumbbell Chest Fly'] },
           { id: 'd1_s3', label: '3. Front Delts / OHP', w1: 'Dumbbell Overhead Press', w2: 'Arnold Dumbbell Press', options: ['Dumbbell Overhead Press', 'Barbell Overhead Press', 'Arnold Dumbbell Press', 'Dumbbell Front Raise'] },
           { id: 'd1_s4', label: '4. Side Delts', w1: 'Dumbbell Lateral Raise', w2: 'Dumbbell Lateral Raise', options: ['Dumbbell Lateral Raise', 'Cable Lateral Raise'] },
-          { id: 'd1_s5', label: '5. Triceps Compound', canSkip: true, w1: 'Parallel Bar Dips', w2: 'Close-Grip Bench Press', options: ['Parallel Bar Dips', 'Assisted Dip Machine', 'Bench Dips', 'Close-Grip Bench Press'] },
+          { id: 'd1_s5', label: '5. Triceps Compound', canSkip: true, w1: 'Parallel Bar Dips', w2: 'Close-Grip Bench Press', options: ['Parallel Bar Dips', 'Assisted Dip Machine', 'Bench Dips', 'Close-Grip Bench Press', 'Push-Ups'] },
           { id: 'd1_s6', label: '6. Triceps Isolation', canSkip: true, w1: 'Overhead Cable Rope Triceps Extension', w2: 'Cable Rope Triceps Pushdown', options: ['Overhead Cable Rope Triceps Extension', 'Standing Overhead Triceps Extension (DB/EZ/Rope)', 'Lying Triceps Extension (Skull Crusher)', 'Cable Rope Triceps Pushdown', 'Single-Arm Cable Triceps Pushdown', 'Cable or Dumbbell Kickback'] }
         ]
       },
@@ -1309,7 +1227,7 @@
     /* =========================================================================
        2. STATE & LOCALSTORAGE PERSISTENCE
        ========================================================================= */
-    const STORAGE_KEY = 'ironlog_v1_state';
+    const STORAGE_KEY = 'ironlog_v2_state';
 
     function todayISO() {
       const d = new Date();
@@ -1323,9 +1241,8 @@
         currentWeek: 1,
         currentDay: 1,
         progressWeek: 1,
-        workouts: {}, // key: "w{week}_d{day}" -> { date, slots: { slotId: { exercise, skipped, sets: [{wt, reps, rir, done}] } } }
-        history: [],  // [{ id, timestamp, date, week, day, entries: [{ slotId, isCore, exercise, sets: [...] }] }]
-        metrics: []   // [{ date, week, bw, waist }]
+        workouts: {},
+        history: []
       };
     }
 
@@ -1355,7 +1272,7 @@
     }
 
     function makeEmptySets(count) {
-      return Array.from({ length: count }, () => ({ wt: '', reps: '', rir: '', done: false }));
+      return Array.from({ length: count }, () => ({ wt: '', reps: '', done: false }));
     }
 
     function ensureWorkout(week, day) {
@@ -1380,18 +1297,17 @@
     }
 
     /* =========================================================================
-       3. CALCULATIONS (LAST SESSION, DOUBLE PROGRESSION, E1RM)
+       3. CALCULATIONS
        ========================================================================= */
     function calcE1RM(wt, reps) {
       const w = parseFloat(wt);
       const r = parseFloat(reps);
       if (isNaN(w) || isNaN(r) || r <= 0) return 0;
-      if (w <= 0) return r; // Bodyweight/hold fallback
+      if (w <= 0) return r;
       return w * (1 + r / 30);
     }
 
     function getLastPerformance(exerciseName) {
-      // Search history newest-first for this exact exercise with at least 1 logged rep
       const sorted = [...state.history].sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
       for (const sess of sorted) {
         const match = (sess.entries || []).find(e => e.exercise === exerciseName && e.sets && e.sets.some(s => parseFloat(s.reps) > 0));
@@ -1420,7 +1336,7 @@
     }
 
     /* =========================================================================
-       4. REST TIMER (Web Audio Beep + Vibrate)
+       4. REST TIMER
        ========================================================================= */
     let timerInterval = null;
     let timerRemaining = 0;
@@ -1525,20 +1441,19 @@
       });
     }
 
-    function renderExerciseCard(slotDef, slotState, isCore) {
+    function renderExerciseCard(slotDef, slotState) {
       const exName = slotState.exercise;
-      const meta = EXERCISES[exName] || { primary: 'General', secondary: [], repMin: 8, repMax: 12, rir: '2–3', cue: '' };
+      const meta = EXERCISES[exName] || { primary: 'General', secondary: [], repMin: 8, repMax: 12, defaultSets: 3, cue: '' };
       const last = getLastPerformance(exName);
       const status = getProgressionStatus(exName, slotState.sets);
       const repUnit = meta.isHold ? 'Sec' : 'Reps';
-      const targetStr = `${meta.defaultSets}–${meta.defaultSets + 1} × ${meta.repMin}–${meta.repMax}${meta.isHold ? 's' : ''} @ ${meta.rir} RIR`;
+      const targetStr = `${meta.defaultSets}–${meta.defaultSets + 1} × ${meta.repMin}–${meta.repMax}${meta.isHold ? 's' : ''}`;
       const demoUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(exName + ' form tutorial')}`;
 
       const card = document.createElement('article');
       card.className = `exercise-card${slotState.skipped ? ' skipped' : ''}`;
       card.dataset.slotId = slotDef.id;
 
-      // Filtered options strictly for this slot
       const optionsHtml = slotDef.options.map(opt =>
         `<option value="${escapeHtml(opt)}"${opt === exName ? ' selected' : ''}>${escapeHtml(opt)}</option>`
       ).join('');
@@ -1553,7 +1468,6 @@
           <div class="set-num">${idx + 1}</div>
           <input type="text" inputmode="decimal" class="set-input" data-field="wt" value="${escapeHtml(s.wt)}" placeholder="lb" aria-label="Weight Set ${idx + 1}" />
           <input type="text" inputmode="numeric" class="set-input" data-field="reps" value="${escapeHtml(s.reps)}" placeholder="${repUnit}" aria-label="${repUnit} Set ${idx + 1}" />
-          <input type="text" inputmode="decimal" class="set-input" data-field="rir" value="${escapeHtml(s.rir)}" placeholder="2" aria-label="RIR Set ${idx + 1}" />
           <button type="button" class="done-btn${s.done ? ' checked' : ''}" data-action="toggle-done" aria-label="Mark Set ${idx + 1} Done">✓</button>
         </div>
       `).join('');
@@ -1586,7 +1500,7 @@
             <span class="status-pill ${status}">${statusText}</span>
           </div>
           <div class="set-header">
-            <span>Set</span><span>Wt</span><span>${repUnit}</span><span>RIR</span><span>Done</span>
+            <span>Set</span><span>Wt</span><span>${repUnit}</span><span>Done</span>
           </div>
           <div class="sets-list">${setsHtml}</div>
           <div class="set-controls">
@@ -1596,7 +1510,6 @@
         </div>
       `;
 
-      // Wire events for this card
       card.addEventListener('change', (e) => {
         if (e.target.dataset.action === 'change-exercise') {
           slotState.exercise = e.target.value;
@@ -1612,7 +1525,6 @@
           const field = e.target.dataset.field;
           slotState.sets[idx][field] = e.target.value;
           saveState();
-          // Live update double-progression pill without re-rendering inputs
           const newStatus = getProgressionStatus(slotState.exercise, slotState.sets);
           const pill = card.querySelector('.status-pill');
           pill.className = `status-pill ${newStatus}`;
@@ -1648,7 +1560,7 @@
           row.classList.toggle('is-done', slotState.sets[idx].done);
         } else if (action === 'add-set') {
           const lastSet = slotState.sets[slotState.sets.length - 1];
-          slotState.sets.push({ wt: lastSet ? lastSet.wt : '', reps: '', rir: '', done: false });
+          slotState.sets.push({ wt: lastSet ? lastSet.wt : '', reps: '', done: false });
           saveState();
           renderWorkoutTab();
         } else if (action === 'remove-set') {
@@ -1671,13 +1583,13 @@
       const mainCont = document.getElementById('mainSlotsContainer');
       mainCont.innerHTML = '';
       SPLIT_DAYS[state.currentDay].slots.forEach(slotDef => {
-        mainCont.appendChild(renderExerciseCard(slotDef, workout.slots[slotDef.id], false));
+        mainCont.appendChild(renderExerciseCard(slotDef, workout.slots[slotDef.id]));
       });
 
       const coreCont = document.getElementById('coreSlotsContainer');
       coreCont.innerHTML = '';
       CORE_SLOTS.forEach(slotDef => {
-        coreCont.appendChild(renderExerciseCard(slotDef, workout.slots[slotDef.id], true));
+        coreCont.appendChild(renderExerciseCard(slotDef, workout.slots[slotDef.id]));
       });
     }
 
@@ -1717,7 +1629,6 @@
         entries
       };
 
-      // Replace existing session for same (week, day, date) if re-logging, else push
       const existingIdx = state.history.findIndex(h => h.week === sessionObj.week && h.day === sessionObj.day && h.date === sessionObj.date);
       if (existingIdx >= 0) {
         state.history[existingIdx] = sessionObj;
@@ -1736,7 +1647,6 @@
       const wk = state.progressWeek;
       const weekSessions = state.history.filter(h => h.week === wk);
 
-      // Adherence
       const daysDone = new Set(weekSessions.map(s => s.day));
       const coreDone = weekSessions.some(s => (s.entries || []).some(e => e.isCore));
       const adhRow = document.getElementById('adherenceRow');
@@ -1744,7 +1654,6 @@
         `<div class="adh-pill${daysDone.has(d) ? ' done' : ''}">D${d} ${daysDone.has(d) ? '✓' : ''}</div>`
       ).join('') + `<div class="adh-pill${coreDone ? ' done' : ''}">Core ${coreDone ? '✓' : ''}</div>`;
 
-      // KPIs & Muscle Coverage
       let totalSets = 0;
       let addWtCount = 0;
       const coverage = {};
@@ -1783,7 +1692,6 @@
         `;
       }).join('');
 
-      // Exercise Inspector
       const inspSel = document.getElementById('inspectorSelect');
       const prevVal = inspSel.value;
       if (inspSel.options.length === 0) {
@@ -1796,9 +1704,6 @@
       }
       if (prevVal) inspSel.value = prevVal;
       renderExerciseInspector(inspSel.value);
-
-      // Metrics List
-      renderMetricsList();
     }
 
     function renderExerciseInspector(exName) {
@@ -1807,7 +1712,6 @@
       const chartBox = document.getElementById('inspectorChart');
       if (!meta) return;
 
-      // Gather chronological data points
       const points = [];
       const sorted = [...state.history].sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
       sorted.forEach(sess => {
@@ -1849,7 +1753,6 @@
         return;
       }
 
-      // Build inline SVG Line Chart
       const W = 320, H = 140, padL = 34, padR = 14, padT = 16, padB = 24;
       const vals = points.map(p => p.val);
       const minV = Math.min(...vals) * 0.92;
@@ -1883,23 +1786,8 @@
       `;
     }
 
-    function renderMetricsList() {
-      const list = document.getElementById('metricsList');
-      if (!state.metrics.length) {
-        list.innerHTML = '<div style="font-size:12px;color:var(--text-dim);text-align:center;padding:6px;">No body metrics logged yet.</div>';
-        return;
-      }
-      const recent = [...state.metrics].slice(-5).reverse();
-      list.innerHTML = recent.map(m => `
-        <div class="metric-item">
-          <span><strong>Wk ${m.week}</strong> · ${escapeHtml(m.date)}</span>
-          <span>${m.bw ? escapeHtml(m.bw) + ' lb' : '—'} · ${m.waist ? escapeHtml(m.waist) + ' in' : '—'}</span>
-        </div>
-      `).join('');
-    }
-
     /* =========================================================================
-       7. RENDER DATA TAB & BACKUP / EXPORT / SAMPLE DATA
+       7. RENDER DATA TAB & BACKUP / SAMPLE DATA
        ========================================================================= */
     function renderDataTab() {
       const list = document.getElementById('historyList');
@@ -1927,7 +1815,7 @@
       const sess = state.history.find(h => h.id === sessId);
       if (!sess) return;
       const bodyHtml = (sess.entries || []).map(e => {
-        const setsStr = (e.sets || []).map(s => `${s.wt || 'BW'}×${s.reps}${s.rir ? '@' + s.rir : ''}`).join(', ');
+        const setsStr = (e.sets || []).map(s => `${s.wt || 'BW'}×${s.reps}`).join(', ');
         return `<div style="margin-bottom:8px;"><strong style="color:var(--text)">${escapeHtml(e.exercise)}</strong><br/><span>${escapeHtml(setsStr)}</span></div>`;
       }).join('');
       openModal(`Wk ${sess.week} · ${SPLIT_DAYS[sess.day].short} (${sess.date})`, bodyHtml, [
@@ -1952,21 +1840,6 @@
       showToast('JSON backup exported');
     }
 
-    function exportCSV() {
-      const rows = [['Date', 'Week', 'Day', 'Exercise', 'Set', 'Weight', 'Reps', 'RIR', 'e1RM']];
-      state.history.forEach(sess => {
-        (sess.entries || []).forEach(e => {
-          (e.sets || []).forEach((s, idx) => {
-            const e1 = Math.round(calcE1RM(s.wt, s.reps) * 10) / 10;
-            rows.push([sess.date, sess.week, `Day ${sess.day}`, `"${e.exercise.replace(/"/g, '""')}"`, idx + 1, s.wt, s.reps, s.rir, e1]);
-          });
-        });
-      });
-      const csv = rows.map(r => r.join(',')).join('\n');
-      downloadFile(`ironlog-export-${todayISO()}.csv`, csv, 'text/csv');
-      showToast('CSV exported');
-    }
-
     function loadSampleData() {
       const d = new Date();
       const fmt = (daysAgo) => {
@@ -1981,58 +1854,54 @@
         {
           id: 'sample_1', timestamp: Date.now() - 7 * 86400000, date: fmt(7), week: 1, day: 1,
           entries: [
-            { slotId: 'd1_s1', isCore: false, exercise: 'Barbell Bench Press', sets: [{ wt: '155', reps: '12', rir: '2', done: true }, { wt: '155', reps: '12', rir: '2', done: true }, { wt: '155', reps: '12', rir: '2', done: true }] },
-            { slotId: 'd1_s2', isCore: false, exercise: 'Pec Deck (Machine Chest Fly)', sets: [{ wt: '110', reps: '11', rir: '2', done: true }, { wt: '110', reps: '10', rir: '2', done: true }, { wt: '110', reps: '10', rir: '2', done: true }] },
-            { slotId: 'd1_s3', isCore: false, exercise: 'Dumbbell Overhead Press', sets: [{ wt: '45', reps: '10', rir: '2', done: true }, { wt: '45', reps: '10', rir: '2', done: true }, { wt: '45', reps: '9', rir: '2', done: true }] },
-            { slotId: 'd1_s4', isCore: false, exercise: 'Dumbbell Lateral Raise', sets: [{ wt: '20', reps: '15', rir: '2', done: true }, { wt: '20', reps: '15', rir: '2', done: true }, { wt: '20', reps: '15', rir: '2', done: true }] },
-            { slotId: 'd1_s5', isCore: false, exercise: 'Parallel Bar Dips', sets: [{ wt: '0', reps: '10', rir: '2', done: true }, { wt: '0', reps: '10', rir: '2', done: true }, { wt: '0', reps: '9', rir: '2', done: true }] },
-            { slotId: 'd1_s6', isCore: false, exercise: 'Overhead Cable Rope Triceps Extension', sets: [{ wt: '50', reps: '12', rir: '2', done: true }, { wt: '50', reps: '11', rir: '2', done: true }, { wt: '50', reps: '10', rir: '2', done: true }] }
+            { slotId: 'd1_s1', isCore: false, exercise: 'Barbell Bench Press', sets: [{ wt: '155', reps: '12', done: true }, { wt: '155', reps: '12', done: true }, { wt: '155', reps: '12', done: true }] },
+            { slotId: 'd1_s2', isCore: false, exercise: 'Pec Deck (Machine Chest Fly)', sets: [{ wt: '110', reps: '11', done: true }, { wt: '110', reps: '10', done: true }, { wt: '110', reps: '10', done: true }] },
+            { slotId: 'd1_s3', isCore: false, exercise: 'Dumbbell Overhead Press', sets: [{ wt: '45', reps: '10', done: true }, { wt: '45', reps: '10', done: true }, { wt: '45', reps: '9', done: true }] },
+            { slotId: 'd1_s4', isCore: false, exercise: 'Dumbbell Lateral Raise', sets: [{ wt: '20', reps: '15', done: true }, { wt: '20', reps: '15', done: true }, { wt: '20', reps: '15', done: true }] },
+            { slotId: 'd1_s5', isCore: false, exercise: 'Parallel Bar Dips', sets: [{ wt: '0', reps: '10', done: true }, { wt: '0', reps: '10', done: true }, { wt: '0', reps: '9', done: true }] },
+            { slotId: 'd1_s6', isCore: false, exercise: 'Overhead Cable Rope Triceps Extension', sets: [{ wt: '50', reps: '12', done: true }, { wt: '50', reps: '11', done: true }, { wt: '50', reps: '10', done: true }] }
           ]
         },
         {
           id: 'sample_2', timestamp: Date.now() - 6 * 86400000, date: fmt(6), week: 1, day: 2,
           entries: [
-            { slotId: 'd2_s1', isCore: false, exercise: 'Barbell Back Squat', sets: [{ wt: '205', reps: '10', rir: '2', done: true }, { wt: '205', reps: '10', rir: '2', done: true }, { wt: '205', reps: '9', rir: '2', done: true }] },
-            { slotId: 'd2_s2', isCore: false, exercise: 'Romanian Deadlift (RDL)', sets: [{ wt: '185', reps: '10', rir: '2', done: true }, { wt: '185', reps: '10', rir: '2', done: true }, { wt: '185', reps: '10', rir: '2', done: true }] },
-            { slotId: 'd2_s3', isCore: false, exercise: 'Bulgarian Split Squat', sets: [{ wt: '35', reps: '10', rir: '2', done: true }, { wt: '35', reps: '10', rir: '2', done: true }, { wt: '35', reps: '10', rir: '2', done: true }] },
-            { slotId: 'd2_s4', isCore: false, exercise: 'Leg Extension Machine', sets: [{ wt: '120', reps: '12', rir: '2', done: true }, { wt: '120', reps: '12', rir: '2', done: true }, { wt: '120', reps: '12', rir: '2', done: true }] },
-            { slotId: 'd2_s5', isCore: false, exercise: 'Hip Adduction Machine', sets: [{ wt: '100', reps: '15', rir: '2', done: true }, { wt: '100', reps: '15', rir: '2', done: true }, { wt: '100', reps: '15', rir: '2', done: true }] },
-            { slotId: 'd2_s6', isCore: false, exercise: 'Standing Calf Raise (Machine or Barbell)', sets: [{ wt: '135', reps: '12', rir: '2', done: true }, { wt: '135', reps: '12', rir: '2', done: true }, { wt: '135', reps: '12', rir: '2', done: true }] },
-            { slotId: 'c_s1', isCore: true, exercise: 'Pallof Press (Cable or Band)', sets: [{ wt: '25', reps: '12', rir: '2', done: true }, { wt: '25', reps: '12', rir: '2', done: true }] }
+            { slotId: 'd2_s1', isCore: false, exercise: 'Barbell Back Squat', sets: [{ wt: '205', reps: '10', done: true }, { wt: '205', reps: '10', done: true }, { wt: '205', reps: '9', done: true }] },
+            { slotId: 'd2_s2', isCore: false, exercise: 'Romanian Deadlift (RDL)', sets: [{ wt: '185', reps: '10', done: true }, { wt: '185', reps: '10', done: true }, { wt: '185', reps: '10', done: true }] },
+            { slotId: 'd2_s3', isCore: false, exercise: 'Bulgarian Split Squat', sets: [{ wt: '35', reps: '10', done: true }, { wt: '35', reps: '10', done: true }, { wt: '35', reps: '10', done: true }] },
+            { slotId: 'd2_s4', isCore: false, exercise: 'Leg Extension Machine', sets: [{ wt: '120', reps: '12', done: true }, { wt: '120', reps: '12', done: true }, { wt: '120', reps: '12', done: true }] },
+            { slotId: 'd2_s5', isCore: false, exercise: 'Hip Adduction Machine', sets: [{ wt: '100', reps: '15', done: true }, { wt: '100', reps: '15', done: true }, { wt: '100', reps: '15', done: true }] },
+            { slotId: 'd2_s6', isCore: false, exercise: 'Standing Calf Raise (Machine or Barbell)', sets: [{ wt: '135', reps: '12', done: true }, { wt: '135', reps: '12', done: true }, { wt: '135', reps: '12', done: true }] },
+            { slotId: 'c_s1', isCore: true, exercise: 'Pallof Press (Cable or Band)', sets: [{ wt: '25', reps: '12', done: true }, { wt: '25', reps: '12', done: true }] }
           ]
         },
         {
           id: 'sample_3', timestamp: Date.now() - 4 * 86400000, date: fmt(4), week: 1, day: 3,
           entries: [
-            { slotId: 'd3_s1', isCore: false, exercise: 'Pull-Ups', sets: [{ wt: '0', reps: '9', rir: '2', done: true }, { wt: '0', reps: '8', rir: '2', done: true }, { wt: '0', reps: '8', rir: '2', done: true }] },
-            { slotId: 'd3_s2', isCore: false, exercise: 'Seated Cable Row', sets: [{ wt: '130', reps: '11', rir: '2', done: true }, { wt: '130', reps: '11', rir: '2', done: true }, { wt: '130', reps: '10', rir: '2', done: true }] },
-            { slotId: 'd3_s3', isCore: false, exercise: 'Reverse Pec Deck Fly', sets: [{ wt: '90', reps: '14', rir: '2', done: true }, { wt: '90', reps: '14', rir: '2', done: true }, { wt: '90', reps: '13', rir: '2', done: true }] },
-            { slotId: 'd3_s4', isCore: false, exercise: 'Dumbbell Shrugs', sets: [{ wt: '65', reps: '15', rir: '2', done: true }, { wt: '65', reps: '15', rir: '2', done: true }, { wt: '65', reps: '15', rir: '2', done: true }] },
-            { slotId: 'd3_s5', isCore: false, exercise: 'EZ-Bar Curl', sets: [{ wt: '70', reps: '11', rir: '2', done: true }, { wt: '70', reps: '10', rir: '2', done: true }, { wt: '70', reps: '10', rir: '2', done: true }] },
-            { slotId: 'd3_s6', isCore: false, exercise: 'Dumbbell Hammer Curl', sets: [{ wt: '30', reps: '12', rir: '2', done: true }, { wt: '30', reps: '12', rir: '2', done: true }, { wt: '30', reps: '11', rir: '2', done: true }] }
+            { slotId: 'd3_s1', isCore: false, exercise: 'Pull-Ups', sets: [{ wt: '0', reps: '9', done: true }, { wt: '0', reps: '8', done: true }, { wt: '0', reps: '8', done: true }] },
+            { slotId: 'd3_s2', isCore: false, exercise: 'Seated Cable Row', sets: [{ wt: '130', reps: '11', done: true }, { wt: '130', reps: '11', done: true }, { wt: '130', reps: '10', done: true }] },
+            { slotId: 'd3_s3', isCore: false, exercise: 'Reverse Pec Deck Fly', sets: [{ wt: '90', reps: '14', done: true }, { wt: '90', reps: '14', done: true }, { wt: '90', reps: '13', done: true }] },
+            { slotId: 'd3_s4', isCore: false, exercise: 'Dumbbell Shrugs', sets: [{ wt: '65', reps: '15', done: true }, { wt: '65', reps: '15', done: true }, { wt: '65', reps: '15', done: true }] },
+            { slotId: 'd3_s5', isCore: false, exercise: 'EZ-Bar Curl', sets: [{ wt: '70', reps: '11', done: true }, { wt: '70', reps: '10', done: true }, { wt: '70', reps: '10', done: true }] },
+            { slotId: 'd3_s6', isCore: false, exercise: 'Dumbbell Hammer Curl', sets: [{ wt: '30', reps: '12', done: true }, { wt: '30', reps: '12', done: true }, { wt: '30', reps: '11', done: true }] }
           ]
         },
         {
           id: 'sample_4', timestamp: Date.now() - 2 * 86400000, date: fmt(2), week: 1, day: 4,
           entries: [
-            { slotId: 'd4_s1', isCore: false, exercise: 'Conventional Deadlift', sets: [{ wt: '245', reps: '8', rir: '2', done: true }, { wt: '245', reps: '8', rir: '2', done: true }, { wt: '245', reps: '8', rir: '2', done: true }] },
-            { slotId: 'd4_s2', isCore: false, exercise: 'Leg Press', sets: [{ wt: '270', reps: '12', rir: '2', done: true }, { wt: '270', reps: '12', rir: '2', done: true }, { wt: '270', reps: '12', rir: '2', done: true }] },
-            { slotId: 'd4_s3', isCore: false, exercise: 'Glute Kickback Machine', sets: [{ wt: '90', reps: '14', rir: '2', done: true }, { wt: '90', reps: '14', rir: '2', done: true }, { wt: '90', reps: '13', rir: '2', done: true }] },
-            { slotId: 'd4_s4', isCore: false, exercise: 'Seated Leg Curl Machine', sets: [{ wt: '110', reps: '11', rir: '2', done: true }, { wt: '110', reps: '11', rir: '2', done: true }, { wt: '110', reps: '10', rir: '2', done: true }] },
-            { slotId: 'd4_s5', isCore: false, exercise: 'Hip Abduction Machine', sets: [{ wt: '105', reps: '15', rir: '2', done: true }, { wt: '105', reps: '15', rir: '2', done: true }, { wt: '105', reps: '15', rir: '2', done: true }] },
-            { slotId: 'd4_s6', isCore: false, exercise: 'Tibialis Raise (Wall / 1-Leg / Band / Tib Bar)', sets: [{ wt: '0', reps: '18', rir: '2', done: true }, { wt: '0', reps: '18', rir: '2', done: true }, { wt: '0', reps: '17', rir: '2', done: true }] }
+            { slotId: 'd4_s1', isCore: false, exercise: 'Conventional Deadlift', sets: [{ wt: '245', reps: '8', done: true }, { wt: '245', reps: '8', done: true }, { wt: '245', reps: '8', done: true }] },
+            { slotId: 'd4_s2', isCore: false, exercise: 'Leg Press', sets: [{ wt: '270', reps: '12', done: true }, { wt: '270', reps: '12', done: true }, { wt: '270', reps: '12', done: true }] },
+            { slotId: 'd4_s3', isCore: false, exercise: 'Glute Kickback Machine', sets: [{ wt: '90', reps: '14', done: true }, { wt: '90', reps: '14', done: true }, { wt: '90', reps: '13', done: true }] },
+            { slotId: 'd4_s4', isCore: false, exercise: 'Seated Leg Curl Machine', sets: [{ wt: '110', reps: '11', done: true }, { wt: '110', reps: '11', done: true }, { wt: '110', reps: '10', done: true }] },
+            { slotId: 'd4_s5', isCore: false, exercise: 'Hip Abduction Machine', sets: [{ wt: '105', reps: '15', done: true }, { wt: '105', reps: '15', done: true }, { wt: '105', reps: '15', done: true }] },
+            { slotId: 'd4_s6', isCore: false, exercise: 'Tibialis Raise (Wall / 1-Leg / Band / Tib Bar)', sets: [{ wt: '0', reps: '18', done: true }, { wt: '0', reps: '18', done: true }, { wt: '0', reps: '17', done: true }] }
           ]
         },
         {
           id: 'sample_5', timestamp: Date.now() - 86400000, date: fmt(1), week: 2, day: 1,
           entries: [
-            { slotId: 'd1_s1', isCore: false, exercise: 'Barbell Bench Press', sets: [{ wt: '165', reps: '10', rir: '2', done: true }, { wt: '165', reps: '10', rir: '2', done: true }, { wt: '165', reps: '9', rir: '2', done: true }] }
+            { slotId: 'd1_s1', isCore: false, exercise: 'Barbell Bench Press', sets: [{ wt: '165', reps: '10', done: true }, { wt: '165', reps: '10', done: true }, { wt: '165', reps: '9', done: true }] }
           ]
         }
-      ];
-      state.metrics = [
-        { date: fmt(7), week: 1, bw: '176.4', waist: '32.8' },
-        { date: fmt(1), week: 2, bw: '175.8', waist: '32.5' }
       ];
       saveState();
       renderWorkoutTab();
@@ -2042,7 +1911,7 @@
     }
 
     /* =========================================================================
-       8. UI HELPERS (MODAL, TOAST, ESCAPE)
+       8. UI HELPERS
        ========================================================================= */
     function escapeHtml(str) {
       return String(str ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
@@ -2081,7 +1950,6 @@
        9. GLOBAL EVENT WIRING & INIT
        ========================================================================= */
     function init() {
-      // Bottom Nav Tabs
       document.querySelectorAll('.nav-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const target = btn.dataset.tab;
@@ -2094,7 +1962,6 @@
         });
       });
 
-      // Workout Top Controls
       document.getElementById('weekSelect').addEventListener('change', (e) => {
         state.currentWeek = parseInt(e.target.value, 10);
         saveState();
@@ -2122,7 +1989,6 @@
         saveState();
       });
 
-      // Rest Timer
       document.getElementById('timerToggleBtn').addEventListener('click', () => {
         document.getElementById('timerDrawer').classList.toggle('open');
       });
@@ -2131,17 +1997,14 @@
       });
       document.getElementById('timerStopBtn').addEventListener('click', stopTimer);
 
-      // Collapsible Core
       document.getElementById('coreToggleBtn').addEventListener('click', () => {
         const cont = document.getElementById('coreSlotsContainer');
         const isOpen = cont.classList.toggle('open');
         document.getElementById('coreChevron').textContent = isOpen ? '▴' : '▾';
       });
 
-      // Finish Session
       document.getElementById('finishSessionBtn').addEventListener('click', finishAndLogSession);
 
-      // Progress Tab Controls
       document.getElementById('progressWeekSelect').addEventListener('change', (e) => {
         state.progressWeek = parseInt(e.target.value, 10);
         saveState();
@@ -2152,22 +2015,6 @@
         renderExerciseInspector(e.target.value);
       });
 
-      document.getElementById('saveMetricBtn').addEventListener('click', () => {
-        const bw = document.getElementById('bwInput').value.trim();
-        const waist = document.getElementById('waistInput').value.trim();
-        if (!bw && !waist) {
-          showToast('Enter weight or waist');
-          return;
-        }
-        state.metrics.push({ date: todayISO(), week: state.progressWeek, bw, waist });
-        document.getElementById('bwInput').value = '';
-        document.getElementById('waistInput').value = '';
-        saveState();
-        renderMetricsList();
-        showToast('Metrics saved');
-      });
-
-      // Data Tab Controls
       document.getElementById('historyList').addEventListener('click', (e) => {
         const insp = e.target.closest('[data-inspect-id]');
         if (insp) {
@@ -2193,7 +2040,6 @@
       });
 
       document.getElementById('exportJsonBtn').addEventListener('click', exportJSON);
-      document.getElementById('exportCsvBtn').addEventListener('click', exportCSV);
 
       document.getElementById('importJsonBtn').addEventListener('click', () => {
         document.getElementById('importFileInput').click();
@@ -2222,7 +2068,7 @@
       });
 
       document.getElementById('clearDataBtn').addEventListener('click', () => {
-        openModal('Clear All Data?', 'This permanently erases all logged workouts, history, and body metrics on this device.', [
+        openModal('Clear All Data?', 'This permanently erases all logged workouts and history on this device.', [
           { label: 'Cancel', cls: 'btn-secondary', onClick: closeModal },
           {
             label: 'Clear All', cls: 'btn-danger', onClick: () => {
@@ -2244,7 +2090,6 @@
         if (e.target.id === 'modalBackdrop') closeModal();
       });
 
-      // Initial render
       renderWorkoutTab();
     }
 
