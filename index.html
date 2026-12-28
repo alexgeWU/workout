@@ -563,6 +563,22 @@
       display: block;
     }
 
+    .run-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 8px;
+    }
+
+    .run-field span {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
     .btn-primary {
       width: 100%;
       height: 52px;
@@ -642,7 +658,7 @@
 
     .adherence-row {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(6, 1fr);
       gap: 6px;
       margin-bottom: 12px;
     }
@@ -947,6 +963,12 @@
       </button>
       <div id="coreSlotsContainer" class="core-container"></div>
 
+      <button id="runToggleBtn" class="collapsible-toggle" type="button">
+        <span>Optional Run (Distance &amp; Time)</span>
+        <span id="runChevron">▾</span>
+      </button>
+      <div id="runContainer" class="core-container"></div>
+
       <button id="finishSessionBtn" class="btn-primary" type="button">
         ✓ Finish &amp; Log Session
       </button>
@@ -974,6 +996,24 @@
           <div class="kpi-box">
             <div id="kpiAddWt" class="kpi-val">0</div>
             <div class="kpi-lbl">↑ Add Wt</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2 class="panel-title">Weekly Running</h2>
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <div id="kpiRunDist" class="kpi-val">0</div>
+            <div class="kpi-lbl">Miles</div>
+          </div>
+          <div class="kpi-box">
+            <div id="kpiRunTime" class="kpi-val">0:00</div>
+            <div class="kpi-lbl">Time</div>
+          </div>
+          <div class="kpi-box">
+            <div id="kpiRunPace" class="kpi-val">—</div>
+            <div class="kpi-lbl">Avg Pace / mi</div>
           </div>
         </div>
       </section>
@@ -1148,6 +1188,13 @@
 
       // --- OPTIONAL CORE FINISHER ---
       'Pallof Press (Cable or Band)': { primary: 'Core', secondary: [], repMin: 8, repMax: 12, defaultSets: 2, cue: 'Press straight out and resist sideways pull; hips square.' },
+      'Half-Kneeling Pallof Press': { primary: 'Core', secondary: [], repMin: 8, repMax: 12, defaultSets: 2, cue: 'Inside knee down, squeeze that glute; press out without twisting (each side).' },
+      'Pallof Press Iso Hold': { primary: 'Core', secondary: [], repMin: 20, repMax: 45, defaultSets: 2, isHold: true, cue: 'Hold arms locked out; do not let the cable rotate you (each side).' },
+      'Cable Woodchop': { primary: 'Core', secondary: [], repMin: 10, repMax: 15, defaultSets: 2, cue: 'Turn ribs and hips together, arms long; control the return (each side).' },
+      'Landmine Rotation': { primary: 'Core', secondary: [], repMin: 8, repMax: 12, defaultSets: 2, cue: 'Arc the bar hip to hip with long arms; resist the pull at each side.' },
+      'Suitcase Carry / Hold': { primary: 'Core', secondary: [], repMin: 20, repMax: 45, defaultSets: 2, isHold: true, cue: 'Heavy weight in one hand; stand tall and do not lean (each side).' },
+      'Plank Shoulder Taps': { primary: 'Core', secondary: [], repMin: 12, repMax: 20, defaultSets: 2, cue: 'Feet wide, tap opposite shoulder; keep hips still.' },
+      'Bird Dog': { primary: 'Core', secondary: [], repMin: 8, repMax: 12, defaultSets: 2, cue: 'Reach opposite arm and leg long; keep hips level (each side).' },
       'Seated Ab Crunch Machine': { primary: 'Core', secondary: [], repMin: 10, repMax: 15, defaultSets: 2, cue: 'Curl ribs toward pelvis; do not pull with legs.' },
       'Weighted Decline Bench Crunch': { primary: 'Core', secondary: [], repMin: 10, repMax: 15, defaultSets: 2, cue: 'Hug plate to chest, curl up segment by segment.' },
       'Weighted Floor Crunch': { primary: 'Core', secondary: [], repMin: 10, repMax: 15, defaultSets: 2, cue: 'Lift shoulder blades off mat while exhaling hard.' },
@@ -1219,7 +1266,7 @@
     };
 
     const CORE_SLOTS = [
-      { id: 'c_s1', label: 'Core 1 · Anti-Rotation', w1: 'Pallof Press (Cable or Band)', w2: 'Pallof Press (Cable or Band)', options: ['Pallof Press (Cable or Band)'] },
+      { id: 'c_s1', label: 'Core 1 · Anti-Rotation', w1: 'Pallof Press (Cable or Band)', w2: 'Pallof Press (Cable or Band)', options: ['Pallof Press (Cable or Band)', 'Half-Kneeling Pallof Press', 'Pallof Press Iso Hold', 'Cable Woodchop', 'Landmine Rotation', 'Suitcase Carry / Hold', 'Plank Shoulder Taps', 'Bird Dog'] },
       { id: 'c_s2', label: 'Core 2 · Flexion', w1: 'Seated Ab Crunch Machine', w2: 'Hanging Leg Raise', options: ['Seated Ab Crunch Machine', 'Weighted Decline Bench Crunch', 'Weighted Floor Crunch', 'Stability Ball Crunch', 'Hanging Leg Raise', "Captain's Chair Leg Raise", 'Lying Leg Raise', 'Reverse Crunch'] },
       { id: 'c_s3', label: 'Core 3 · Stability / Rotation', w1: 'Forearm Plank', w2: 'Side Plank', options: ['Forearm Plank', 'Hollow Body Hold', 'Dead Bug Iso Hold', 'L-Sit Hold', 'Side Plank', 'Penguin Crunch (Alternating Heel Touches)', 'Russian Twist', 'Bicycle Crunch'] }
     ];
@@ -1324,6 +1371,39 @@
         }
       }
       return null;
+    }
+
+    // Turns raw run inputs into { distance (mi), seconds }; blank or invalid values become 0.
+    function parseRun(run) {
+      const num = v => Math.max(0, parseFloat(String(v ?? '').replace(',', '.')) || 0);
+      const r = run || {};
+      return { distance: num(r.distance), seconds: Math.round(num(r.min) * 60 + num(r.sec)) };
+    }
+
+    function formatDuration(totalSec) {
+      const t = Math.round(totalSec);
+      const h = Math.floor(t / 3600);
+      const m = Math.floor((t % 3600) / 60);
+      const s = String(t % 60).padStart(2, '0');
+      return h ? `${h}:${String(m).padStart(2, '0')}:${s}` : `${m}:${s}`;
+    }
+
+    function formatPace(run) {
+      return run.distance > 0 && run.seconds > 0 ? formatDuration(run.seconds / run.distance) : '—';
+    }
+
+    function formatRun(run) {
+      const parts = [];
+      if (run.distance > 0) parts.push(`${run.distance} mi`);
+      if (run.seconds > 0) parts.push(formatDuration(run.seconds));
+      if (parts.length === 2) parts.push(`${formatPace(run)}/mi`);
+      return parts.join(' · ');
+    }
+
+    function getLastRun() {
+      const sorted = [...state.history].sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+      const sess = sorted.find(s => s.run);
+      return sess ? sess.run : null;
     }
 
     function getProgressionStatus(exerciseName, sets) {
@@ -1575,6 +1655,39 @@
       return card;
     }
 
+    function renderRunCard(workout) {
+      // Workouts saved before running was added have no run field.
+      if (!workout.run) workout.run = { distance: '', min: '', sec: '' };
+      const run = workout.run;
+      const last = getLastRun();
+
+      const card = document.createElement('article');
+      card.className = 'exercise-card';
+      card.innerHTML = `
+        <div class="sub-bar">
+          <div class="sub-meta">
+            <span class="target-text">Pace: <span class="run-pace">${formatPace(parseRun(run))}</span> /mi</span>
+            <div class="last-row"><span>Last: <strong>${last ? escapeHtml(formatRun(last)) : 'No history yet'}</strong></span></div>
+          </div>
+        </div>
+        <div class="run-grid">
+          <label class="run-field"><span>Distance (mi)</span><input type="text" inputmode="decimal" class="set-input" data-run="distance" value="${escapeHtml(run.distance)}" placeholder="mi" /></label>
+          <label class="run-field"><span>Min</span><input type="text" inputmode="numeric" class="set-input" data-run="min" value="${escapeHtml(run.min)}" placeholder="min" /></label>
+          <label class="run-field"><span>Sec</span><input type="text" inputmode="numeric" class="set-input" data-run="sec" value="${escapeHtml(run.sec)}" placeholder="sec" /></label>
+        </div>
+      `;
+
+      card.addEventListener('input', (e) => {
+        const field = e.target.dataset.run;
+        if (!field) return;
+        run[field] = e.target.value;
+        saveState();
+        card.querySelector('.run-pace').textContent = formatPace(parseRun(run));
+      });
+
+      return card;
+    }
+
     function renderWorkoutTab() {
       populateSelectors();
       const workout = ensureWorkout(state.currentWeek, state.currentDay);
@@ -1591,6 +1704,10 @@
       CORE_SLOTS.forEach(slotDef => {
         coreCont.appendChild(renderExerciseCard(slotDef, workout.slots[slotDef.id]));
       });
+
+      const runCont = document.getElementById('runContainer');
+      runCont.innerHTML = '';
+      runCont.appendChild(renderRunCard(workout));
     }
 
     function finishAndLogSession() {
@@ -1615,8 +1732,11 @@
         }
       });
 
-      if (entries.length === 0) {
-        showToast('Log at least 1 set before saving');
+      const run = parseRun(workout.run);
+      const hasRun = run.distance > 0 || run.seconds > 0;
+
+      if (entries.length === 0 && !hasRun) {
+        showToast('Log at least 1 set or a run');
         return;
       }
 
@@ -1628,6 +1748,7 @@
         day: state.currentDay,
         entries
       };
+      if (hasRun) sessionObj.run = run;
 
       const existingIdx = state.history.findIndex(h => h.week === sessionObj.week && h.day === sessionObj.day && h.date === sessionObj.date);
       if (existingIdx >= 0) {
@@ -1647,12 +1768,21 @@
       const wk = state.progressWeek;
       const weekSessions = state.history.filter(h => h.week === wk);
 
-      const daysDone = new Set(weekSessions.map(s => s.day));
+      const daysDone = new Set(weekSessions.filter(s => (s.entries || []).length > 0).map(s => s.day));
       const coreDone = weekSessions.some(s => (s.entries || []).some(e => e.isCore));
+      const runs = weekSessions.filter(s => s.run).map(s => s.run);
       const adhRow = document.getElementById('adherenceRow');
       adhRow.innerHTML = [1, 2, 3, 4].map(d =>
         `<div class="adh-pill${daysDone.has(d) ? ' done' : ''}">D${d} ${daysDone.has(d) ? '✓' : ''}</div>`
-      ).join('') + `<div class="adh-pill${coreDone ? ' done' : ''}">Core ${coreDone ? '✓' : ''}</div>`;
+      ).join('') + `<div class="adh-pill${coreDone ? ' done' : ''}">Core ${coreDone ? '✓' : ''}</div>` +
+        `<div class="adh-pill${runs.length ? ' done' : ''}">Run ${runs.length ? '✓' : ''}</div>`;
+
+      const sumRuns = (list, key) => list.reduce((acc, r) => acc + r[key], 0);
+      // Pace only counts runs that have both distance and time.
+      const paced = runs.filter(r => r.distance > 0 && r.seconds > 0);
+      document.getElementById('kpiRunDist').textContent = Math.round(sumRuns(runs, 'distance') * 100) / 100;
+      document.getElementById('kpiRunTime').textContent = formatDuration(sumRuns(runs, 'seconds'));
+      document.getElementById('kpiRunPace').textContent = formatPace({ distance: sumRuns(paced, 'distance'), seconds: sumRuns(paced, 'seconds') });
 
       let totalSets = 0;
       let addWtCount = 0;
@@ -1803,7 +1933,7 @@
           <div class="history-item">
             <button type="button" class="history-main" data-inspect-id="${escapeHtml(sess.id)}">
               <div class="history-title">Week ${sess.week} · ${escapeHtml(SPLIT_DAYS[sess.day].name)}</div>
-              <div class="history-sub">${escapeHtml(sess.date)} · ${exCount} exercises · ${setCount} sets</div>
+              <div class="history-sub">${escapeHtml(sess.date)} · ${exCount} exercises · ${setCount} sets${sess.run ? ` · Run ${escapeHtml(formatRun(sess.run))}` : ''}</div>
             </button>
             <button type="button" class="del-btn" data-delete-id="${escapeHtml(sess.id)}" aria-label="Delete Session">✕</button>
           </div>
@@ -1817,7 +1947,7 @@
       const bodyHtml = (sess.entries || []).map(e => {
         const setsStr = (e.sets || []).map(s => `${s.wt || 'BW'}×${s.reps}`).join(', ');
         return `<div style="margin-bottom:8px;"><strong style="color:var(--text)">${escapeHtml(e.exercise)}</strong><br/><span>${escapeHtml(setsStr)}</span></div>`;
-      }).join('');
+      }).join('') + (sess.run ? `<div style="margin-bottom:8px;"><strong style="color:var(--text)">Run</strong><br/><span>${escapeHtml(formatRun(sess.run))}</span></div>` : '');
       openModal(`Wk ${sess.week} · ${SPLIT_DAYS[sess.day].short} (${sess.date})`, bodyHtml, [
         { label: 'Close', cls: 'btn-secondary', onClick: closeModal }
       ]);
@@ -2001,6 +2131,11 @@
         const cont = document.getElementById('coreSlotsContainer');
         const isOpen = cont.classList.toggle('open');
         document.getElementById('coreChevron').textContent = isOpen ? '▴' : '▾';
+      });
+
+      document.getElementById('runToggleBtn').addEventListener('click', () => {
+        const isOpen = document.getElementById('runContainer').classList.toggle('open');
+        document.getElementById('runChevron').textContent = isOpen ? '▴' : '▾';
       });
 
       document.getElementById('finishSessionBtn').addEventListener('click', finishAndLogSession);
